@@ -1,0 +1,372 @@
+<!doctype html>
+<html lang="pl">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+<title>Café da Esquina — portugalski A2</title>
+<link rel="stylesheet" href="style.css" />
+</head>
+<body>
+<div id="game">
+  <header id="hud">
+    <div class="brand">
+      <span class="brand-mark" aria-hidden="true">
+        <svg viewBox="0 0 40 40"><path d="M9 14h17v8a7 7 0 0 1-7 7h-3a7 7 0 0 1-7-7v-8Z" fill="none" stroke="currentColor" stroke-width="2.4"/><path d="M26 16h3a4 4 0 0 1 0 8h-3" fill="none" stroke="currentColor" stroke-width="2.4"/><path d="M12 8c-1 2 1 3 0 5M17 7c-1 2 1 3 0 5" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg>
+      </span>
+      <span class="brand-text"><strong>Café da Esquina</strong><small>Português A2 · Alfama</small></span>
+    </div>
+    <div class="hud-shift">
+      <span id="shiftName">Turno 1 · Pequeno-almoço</span>
+      <div id="dots" class="dots" aria-hidden="true"></div>
+    </div>
+    <div class="hud-stats">
+      <div id="streakChip" class="chip chip-streak" hidden><span aria-hidden="true">✦</span> <b id="streakNum">2</b></div>
+      <div class="chip chip-coin" title="Moedas deste turno"><span aria-hidden="true">€</span> <b id="coins">0,00</b></div>
+      <div id="hearts" class="hearts" aria-label="Serca"></div>
+      <button id="notebookBtn" class="icon-btn" type="button" title="Caderno" aria-label="Otwórz caderno">
+        <svg viewBox="0 0 24 24"><path d="M5 4.5A2.5 2.5 0 0 1 7.5 2H19v20H7.5A2.5 2.5 0 0 1 5 19.5v-15Z" fill="none" stroke="currentColor" stroke-width="1.8"/><path d="M8 7h7M8 11h7M8 15h4" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"/></svg>
+      </button>
+      <button id="muteBtn" class="icon-btn" type="button" aria-label="Wycisz dźwięk" aria-pressed="false">
+        <svg class="ico-on" viewBox="0 0 24 24"><path d="M4 9v6h4l5 4V5L8 9H4Z" fill="currentColor"/><path d="M16 8.5a5 5 0 0 1 0 7M18.5 6a8.5 8.5 0 0 1 0 12" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/></svg>
+        <svg class="ico-off" viewBox="0 0 24 24"><path d="M4 9v6h4l5 4V5L8 9H4Z" fill="currentColor"/><path d="m16 9 5 6M21 9l-5 6" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/></svg>
+      </button>
+    </div>
+  </header>
+
+  <main id="board">
+    <section id="scene" data-ga-art-stage data-ga-world aria-label="Kawiarnia w Alfamie">
+      <svg id="sceneArt" viewBox="0 0 1000 620" preserveAspectRatio="xMidYMid slice" aria-hidden="true">
+        <defs>
+          <linearGradient id="wallGrad" x1="0" y1="0" x2="0" y2="1">
+            <stop offset="0" stop-color="#f8eedb"/>
+            <stop offset=".58" stop-color="#f0dfc3"/>
+            <stop offset="1" stop-color="#e7cfad"/>
+          </linearGradient>
+          <linearGradient id="counterTop" x1="0" y1="0" x2="0" y2="1">
+            <stop offset="0" stop-color="#c58a5a"/>
+            <stop offset="1" stop-color="#9c5c36"/>
+          </linearGradient>
+          <linearGradient id="counterFront" x1="0" y1="0" x2="0" y2="1">
+            <stop offset="0" stop-color="#8e4f31"/>
+            <stop offset="1" stop-color="#63301f"/>
+          </linearGradient>
+          <linearGradient id="skyGrad" x1="0" y1="0" x2="0" y2="1">
+            <stop offset="0" stop-color="#f9d39a"/>
+            <stop offset=".55" stop-color="#f0a978"/>
+            <stop offset="1" stop-color="#d97f61"/>
+          </linearGradient>
+          <linearGradient id="shadeGrad" x1="0" y1="0" x2="0" y2="1">
+            <stop offset="0" stop-color="#41635c"/>
+            <stop offset="1" stop-color="#294640"/>
+          </linearGradient>
+          <radialGradient id="lampGlow">
+            <stop offset="0" stop-color="#ffd98a" stop-opacity=".75"/>
+            <stop offset=".45" stop-color="#ffd98a" stop-opacity=".22"/>
+            <stop offset="1" stop-color="#ffd98a" stop-opacity="0"/>
+          </radialGradient>
+          <pattern id="azulejo" width="96" height="96" patternUnits="userSpaceOnUse">
+            <rect width="96" height="96" fill="#eee7d4"/>
+            <path d="M48 12c11 14 11 22 0 30-11-8-11-16 0-30Z" fill="#3f7390" opacity=".82"/>
+            <path d="M48 84c-11-14-11-22 0-30 11 8 11 16 0 30Z" fill="#3f7390" opacity=".82"/>
+            <path d="M12 48c14-11 22-11 30 0-8 11-16 11-30 0Z" fill="#3f7390" opacity=".82"/>
+            <path d="M84 48c-14 11-22 11-30 0 8-11 16-11 30 0Z" fill="#3f7390" opacity=".82"/>
+            <circle cx="48" cy="48" r="6.5" fill="#b3543d"/>
+            <path d="M0 0h96v96H0Z" fill="none" stroke="#d9cdb6" stroke-width="2"/>
+          </pattern>
+          <clipPath id="postcardClip"><rect x="62" y="58" width="228" height="148" rx="3"/></clipPath>
+        </defs>
+
+        <!-- wall -->
+        <rect width="1000" height="620" fill="url(#wallGrad)"/>
+        <ellipse cx="220" cy="290" rx="230" ry="180" fill="#fff8e9" opacity=".25"/>
+        <ellipse cx="760" cy="240" rx="260" ry="210" fill="#d8b98f" opacity=".12"/>
+
+        <!-- Lisbon postcard -->
+        <g transform="rotate(-1.2 175 130)">
+          <rect x="52" y="46" width="248" height="168" rx="6" fill="#334a45"/>
+          <rect x="58" y="52" width="236" height="156" rx="4" fill="#fdf6e7"/>
+          <g clip-path="url(#postcardClip)">
+            <rect x="62" y="58" width="228" height="148" fill="url(#skyGrad)"/>
+            <circle cx="108" cy="104" r="26" fill="#ffe3a3" opacity=".9"/>
+            <path d="M62 150c24-18 42-12 62-22 20-11 38-27 64-20 24 6 36 19 58 14 15-3 26-12 44-7v61H62Z" fill="#a95442" opacity=".8"/>
+            <path d="M62 166c30-15 54-3 82-12 28-10 42-24 76-18 26 4 38 14 70 10v46H62Z" fill="#7e3e35" opacity=".9"/>
+            <g fill="#f4e3c8">
+              <rect x="86" y="150" width="18" height="26"/><rect x="118" y="142" width="22" height="34"/>
+              <rect x="256" y="138" width="18" height="38"/><rect x="226" y="152" width="14" height="24"/>
+            </g>
+            <g fill="#d8a24a">
+              <rect x="130" y="168" width="86" height="33" rx="4"/>
+              <rect x="137" y="174" width="16" height="13" rx="2" fill="#fff4dc"/>
+              <rect x="158" y="174" width="16" height="13" rx="2" fill="#fff4dc"/>
+              <rect x="179" y="174" width="16" height="13" rx="2" fill="#fff4dc"/>
+              <rect x="200" y="174" width="11" height="13" rx="2" fill="#fff4dc"/>
+              <circle cx="145" cy="199" r="4" fill="#4a342b"/><circle cx="201" cy="199" r="4" fill="#4a342b"/>
+            </g>
+            <path d="M62 206c22-8 38 4 58-2 20-6 30-16 52-12 18 4 28 14 48 12 26-2 42-12 70-6v8H62Z" fill="#5f7a63" opacity=".7"/>
+          </g>
+          <path d="M66 62l90-4" stroke="#fff" stroke-width="2" opacity=".18"/>
+        </g>
+
+        <!-- shelves and jars -->
+        <g>
+          <rect x="724" y="166" width="238" height="12" rx="3" fill="#a46742"/>
+          <rect x="724" y="174" width="238" height="6" rx="2" fill="#7d462d" opacity=".65"/>
+          <rect x="724" y="270" width="238" height="12" rx="3" fill="#a46742"/>
+          <rect x="724" y="278" width="238" height="6" rx="2" fill="#7d462d" opacity=".65"/>
+          <!-- jars row 1 -->
+          <g>
+            <rect x="748" y="108" width="46" height="58" rx="9" fill="#f4ead6" stroke="#cfbda0" stroke-width="2"/>
+            <rect x="752" y="102" width="38" height="9" rx="4" fill="#477079"/>
+            <rect x="756" y="126" width="30" height="22" rx="3" fill="#c86c4e" opacity=".8"/>
+            <rect x="812" y="118" width="36" height="48" rx="7" fill="#dce8e2" stroke="#c2cfc6" stroke-width="2"/>
+            <rect x="816" y="112" width="28" height="8" rx="3" fill="#b37a45"/>
+            <path d="M818 146h24" stroke="#fff" stroke-width="2" opacity=".6"/>
+            <rect x="868" y="100" width="42" height="66" rx="8" fill="#ecd6b4" stroke="#c9ac83" stroke-width="2"/>
+            <rect x="874" y="94" width="30" height="9" rx="4" fill="#7a4a32"/>
+            <circle cx="889" cy="134" r="11" fill="#8aa36f" opacity=".8"/>
+            <path d="M889 124v20M879 134h20" stroke="#5d7347" stroke-width="2" opacity=".7"/>
+          </g>
+          <!-- jars row 2 -->
+          <g>
+            <rect x="744" y="218" width="34" height="52" rx="6" fill="#e8efe9" stroke="#c2cfc7" stroke-width="2"/>
+            <rect x="748" y="212" width="26" height="7" rx="3" fill="#44707a"/>
+            <rect x="792" y="208" width="48" height="62" rx="8" fill="#f3e3c8" stroke="#cfb692" stroke-width="2"/>
+            <rect x="798" y="201" width="36" height="9" rx="4" fill="#a2583b"/>
+            <rect x="800" y="232" width="32" height="18" rx="2" fill="#e1b35e"/>
+            <rect x="854" y="224" width="38" height="46" rx="6" fill="#dfe9f0" stroke="#bfcdd6" stroke-width="2"/>
+            <rect x="858" y="218" width="30" height="8" rx="3" fill="#3f6a82"/>
+            <rect x="902" y="212" width="30" height="58" rx="6" fill="#e5c9a4" stroke="#c7a47c" stroke-width="2"/>
+          </g>
+          <!-- plant -->
+          <g transform="translate(930 150)">
+            <path d="M0 30c-14-18-20-40-10-52 12 8 17 30 10 52Z" fill="#6f8459"/>
+            <path d="M4 32c16-14 25-34 18-48-14 6-23 28-18 48Z" fill="#82976a"/>
+            <path d="M2 34c-4 18-2 36 4 48" stroke="#5e754b" stroke-width="3" fill="none"/>
+            <path d="M4 80c-12-4-22-2-30 6 10 8 22 7 30-6Z" fill="#72885a"/>
+          </g>
+        </g>
+
+        <!-- lamps -->
+        <g>
+          <path d="M360 0v72" stroke="#3b332c" stroke-width="4"/>
+          <circle cx="360" cy="120" r="76" fill="url(#lampGlow)"/>
+          <path d="M330 72h60l18 34H312l18-34Z" fill="url(#shadeGrad)"/>
+          <ellipse cx="360" cy="108" rx="34" ry="7" fill="#f3c778" opacity=".9"/>
+          <circle cx="360" cy="112" r="7" fill="#ffe6a8"/>
+          <path d="M572 0v52" stroke="#3b332c" stroke-width="4"/>
+          <circle cx="572" cy="94" r="58" fill="url(#lampGlow)"/>
+          <path d="M548 52h48l14 27h-76l14-27Z" fill="url(#shadeGrad)"/>
+          <ellipse cx="572" cy="81" rx="27" ry="6" fill="#f3c778" opacity=".9"/>
+          <circle cx="572" cy="85" r="6" fill="#ffe6a8"/>
+          <path d="M710 0v38" stroke="#3b332c" stroke-width="4"/>
+          <circle cx="710" cy="70" r="44" fill="url(#lampGlow)"/>
+          <path d="M692 38h36l11 21h-58l11-21Z" fill="url(#shadeGrad)"/>
+          <ellipse cx="710" cy="60" rx="20" ry="5" fill="#f3c778" opacity=".9"/>
+        </g>
+
+        <!-- azulejo wainscot -->
+        <rect x="0" y="374" width="1000" height="14" fill="#d9c19c"/>
+        <rect x="0" y="386" width="1000" height="92" fill="url(#azulejo)" opacity=".92"/>
+        <rect x="0" y="386" width="1000" height="92" fill="none" stroke="#c7b291" stroke-width="2"/>
+        <path d="M0 478h1000" stroke="#b89d78" stroke-width="3" opacity=".6"/>
+
+        <!-- counter -->
+        <rect x="0" y="466" width="1000" height="30" fill="url(#counterTop)"/>
+        <rect x="0" y="466" width="1000" height="5" fill="#d8a071" opacity=".75"/>
+        <rect x="0" y="496" width="1000" height="124" fill="url(#counterFront)"/>
+        <path d="M0 502h1000" stroke="#c08358" stroke-width="3" opacity=".55"/>
+        <g stroke="#4e2419" stroke-width="2" opacity=".35">
+          <path d="M120 506v114M280 506v114M440 506v114M600 506v114M760 506v114M920 506v114"/>
+          <path d="M0 560h1000"/>
+        </g>
+        <g fill="#d9a66d" opacity=".55">
+          <circle cx="200" cy="548" r="4"/><circle cx="360" cy="548" r="4"/><circle cx="520" cy="548" r="4"/>
+          <circle cx="680" cy="548" r="4"/><circle cx="840" cy="548" r="4"/>
+        </g>
+
+        <!-- cake dome with pastéis -->
+        <g>
+          <ellipse cx="338" cy="462" rx="88" ry="16" fill="#5b2c1e" opacity=".28"/>
+          <ellipse cx="338" cy="454" rx="82" ry="13" fill="#f1e5cf" stroke="#cbb793" stroke-width="2"/>
+          <g>
+            <ellipse cx="308" cy="444" rx="20" ry="9" fill="#d9a14f"/>
+            <ellipse cx="308" cy="441" rx="13" ry="6" fill="#f2cf7e"/>
+            <ellipse cx="344" cy="442" rx="20" ry="9" fill="#d9a14f"/>
+            <ellipse cx="344" cy="439" rx="13" ry="6" fill="#f2cf7e"/>
+            <ellipse cx="380" cy="445" rx="20" ry="9" fill="#d9a14f"/>
+            <ellipse cx="380" cy="442" rx="13" ry="6" fill="#f2cf7e"/>
+          </g>
+          <path d="M256 452c0-76 34-112 82-112s82 36 82 112" fill="#fff8e8" opacity=".28" stroke="#fff8e8" stroke-width="3"/>
+          <path d="M270 450c4-58 30-91 68-91 38 0 64 33 68 91" fill="none" stroke="#fff" stroke-width="2" opacity=".28"/>
+          <rect x="382" y="392" width="30" height="8" rx="4" fill="#f1e5cf" stroke="#cbb793" stroke-width="1.5"/>
+          <circle cx="410" cy="396" r="8" fill="#f1e5cf" stroke="#cbb793" stroke-width="1.5"/>
+        </g>
+
+        <!-- cups and napkins -->
+        <g>
+          <ellipse cx="498" cy="462" rx="34" ry="8" fill="#5b2c1e" opacity=".22"/>
+          <path d="M474 432h44v14a12 12 0 0 1-12 12h-20a12 12 0 0 1-12-12v-14Z" fill="#fbf4e6" stroke="#cdbb9d" stroke-width="2"/>
+          <path d="M518 436h7a8 8 0 0 1 0 16h-7" fill="none" stroke="#cdbb9d" stroke-width="2"/>
+          <ellipse cx="496" cy="432" rx="22" ry="5" fill="#6b3b22" opacity=".8"/>
+          <g transform="translate(560 424)">
+            <rect width="46" height="40" rx="4" fill="#f6ead4" stroke="#d0bc9d" stroke-width="2"/>
+            <path d="M8 10h30M8 18h30M8 26h22" stroke="#c2a982" stroke-width="2" stroke-linecap="round"/>
+          </g>
+          <g transform="translate(618 410)">
+            <path d="M12 38V14h18v24" fill="none" stroke="#7b8a6d" stroke-width="3"/>
+            <path d="M21 14c-8-8-4-16 0-20 4 4 8 12 0 20Z" fill="#7b8a6d"/>
+            <path d="M21 14c8-7 14-5 18 0-4 5-12 6-18 0Z" fill="#93a37f"/>
+            <path d="M21 14c-9-2-14 2-16 8 6 3 13 0 16-8Z" fill="#6b7b5d"/>
+            <rect x="8" y="36" width="26" height="8" rx="3" fill="#b37a4f"/>
+          </g>
+        </g>
+
+        <!-- coffee machine -->
+        <g>
+          <ellipse cx="870" cy="464" rx="82" ry="12" fill="#3b241b" opacity=".25"/>
+          <rect x="790" y="292" width="160" height="172" rx="14" fill="#315650"/>
+          <rect x="790" y="292" width="160" height="30" rx="14" fill="#3d675f"/>
+          <rect x="804" y="334" width="132" height="54" rx="8" fill="#243f3b"/>
+          <rect x="812" y="344" width="52" height="34" rx="4" fill="#d8c9a8" opacity=".18"/>
+          <circle cx="908" cy="358" r="12" fill="#c9a35b"/>
+          <circle cx="908" cy="358" r="6" fill="#f3dfaa"/>
+          <rect x="820" y="404" width="34" height="10" rx="4" fill="#c9a35b"/>
+          <rect x="864" y="404" width="20" height="10" rx="4" fill="#c9a35b"/>
+          <path d="M846 414v18" stroke="#c9a35b" stroke-width="8" stroke-linecap="round"/>
+          <path d="M918 414c8 10 8 22 0 32" stroke="#9b9b91" stroke-width="5" fill="none"/>
+          <ellipse cx="846" cy="438" rx="20" ry="5" fill="#5b2c1e" opacity=".3"/>
+          <path d="M830 434h32v8a12 12 0 0 1-12 12h-8a12 12 0 0 1-12-12v-8Z" fill="#fbf4e6" stroke="#cdbb9d" stroke-width="2"/>
+          <g class="steam" fill="none" stroke="#fff" stroke-width="2" stroke-linecap="round" opacity=".38">
+            <path d="M838 422c-5-8 4-12 0-20s3-12 0-18"/>
+            <path d="M852 422c-5-8 4-12 0-20s3-12 0-18"/>
+          </g>
+          <rect x="810" y="300" width="120" height="8" rx="4" fill="#203b37" opacity=".4"/>
+          <g fill="#f4ead6">
+            <ellipse cx="824" cy="289" rx="12" ry="4"/><ellipse cx="850" cy="287" rx="12" ry="4"/><ellipse cx="876" cy="289" rx="12" ry="4"/>
+          </g>
+        </g>
+
+        <!-- warm vignette -->
+        <rect width="1000" height="620" fill="url(#lampGlow)" opacity=".12"/>
+      </svg>
+
+      <div id="vignette" aria-hidden="true"></div>
+
+      <div id="customerLayer" data-ga-world-object="customer" hidden>
+        <div id="avatarFrame"><div id="avatarSvg"></div></div>
+        <div id="namePlate"><span id="customerName"></span></div>
+      </div>
+
+      <div id="bubble" hidden>
+        <div class="bubble-top">
+          <span class="eyebrow">Pedido</span>
+          <div class="bubble-tools">
+            <button id="speakBtn" class="mini-btn" type="button" data-speak-order title="Posłuchaj" aria-label="Posłuchaj zamówienia">
+              <svg viewBox="0 0 24 24"><path d="M4 9v6h4l5 4V5L8 9H4Z" fill="currentColor"/><path d="M16 8.5a5 5 0 0 1 0 7M18.5 6a8.5 8.5 0 0 1 0 12" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/></svg>
+            </button>
+            <button id="hintBtn" class="mini-btn hint" type="button" data-action="hint" data-ga-action="hint" title="Podpowiedź (kosztuje 1 cierpliwość)">PL</button>
+          </div>
+        </div>
+        <p id="orderText" class="order-text" lang="pt-PT"></p>
+        <div id="translation" class="translation" hidden>
+          <p id="translationPl"></p>
+          <p id="translationNote"></p>
+        </div>
+        <div class="bubble-foot">
+          <span class="foot-label">Paciência</span>
+          <div class="patience-bar"><i id="patienceFill"></i></div>
+          <span id="patienceNum" class="foot-num">9</span>
+        </div>
+      </div>
+
+      <div id="sceneEmpty" class="scene-empty">
+        <span>Bom dia.</span>
+        <small>O cliente está a chegar…</small>
+      </div>
+
+      <div id="stamp" class="stamp" aria-hidden="true">BOM!</div>
+    </section>
+
+    <aside id="trayPanel" data-ga-world-object="tray" aria-label="Taca">
+      <div class="receipt">
+        <div class="receipt-head">
+          <div>
+            <span class="eyebrow">Tabuleiro</span>
+            <h2>O teu pedido</h2>
+          </div>
+          <span id="tableNo" class="table-no">#01</span>
+        </div>
+        <div id="goalLine" class="goal-line"></div>
+        <div id="trayLines" class="tray-lines"></div>
+        <div id="trayEmpty" class="tray-empty">
+          <span class="empty-icon" aria-hidden="true">☕</span>
+          <p>Escolhe os artigos do menu.</p>
+          <small>Kliknij produkt, aby dodać go do tacy.</small>
+        </div>
+        <div class="receipt-total"><span>Total</span><b id="trayTotal">0,00 €</b></div>
+        <button id="serveBtn" class="btn serve" type="button" data-action="serve" data-ga-action="serve" disabled>
+          <span>Servir</span><span aria-hidden="true">→</span>
+        </button>
+        <p class="serve-hint">Obsłuż klienta, gdy taca będzie gotowa.</p>
+      </div>
+      <div class="tray-note">
+        <span aria-hidden="true">✎</span>
+        <span id="trayNote">„Sem” = bez · „com” = z</span>
+      </div>
+    </aside>
+  </main>
+
+  <section id="menuPanel" aria-label="Menu kawiarni">
+    <div class="menu-head">
+      <div class="menu-title">
+        <span class="eyebrow">Menu</span>
+        <h2>Escolhe os artigos</h2>
+      </div>
+      <div class="tabs" role="tablist" aria-label="Kategorie menu">
+        <button class="tab active" type="button" role="tab" aria-selected="true" data-tab="bebidas">Napoje <small>Bebidas</small></button>
+        <button class="tab" type="button" role="tab" aria-selected="false" data-tab="comida">Jedzenie <small>Comida</small></button>
+        <button class="tab" type="button" role="tab" aria-selected="false" data-tab="extras">Dodatki <small>Extras</small></button>
+      </div>
+    </div>
+    <div id="menuGrid" class="menu-grid" role="tabpanel"></div>
+  </section>
+</div>
+
+<div id="overlay" class="overlay" hidden></div>
+
+<div id="notebook" class="overlay notebook-overlay" hidden>
+  <div class="card notebook-card" role="dialog" aria-modal="true" aria-labelledby="notebookTitle">
+    <button class="close-btn" type="button" data-close-notebook aria-label="Zamknij caderno">×</button>
+    <span class="eyebrow">Caderno</span>
+    <h2 id="notebookTitle">Zapisane zamówienia</h2>
+    <p class="muted">Wszystko, co usłyszałaś w Café da Esquina. Kliknij 🔊, aby powtórzyć wymowę.</p>
+    <div id="notebookList" class="notebook-list"></div>
+  </div>
+</div>
+
+<div id="help" class="overlay help-overlay" hidden>
+  <div class="card help-card" role="dialog" aria-modal="true" aria-labelledby="helpTitle">
+    <button class="close-btn" type="button" data-close-help aria-label="Zamknij pomoc">×</button>
+    <span class="eyebrow">Como jogar</span>
+    <h2 id="helpTitle">Jak grać</h2>
+    <div class="help-grid">
+      <div><b>1 · Ouve</b><p>Klient mówi po portugalsku. Możesz kliknąć 🔊, aby posłuchać, i „PL”, aby zobaczyć tłumaczenie (kosztuje 1 punkt cierpliwości).</p></div>
+      <div><b>2 · Monta</b><p>Wybierz z menu dokładnie to, co zamówił: produkty, ilości i dodatki typu „sem açúcar” albo „para levar”.</p></div>
+      <div><b>3 · Responde</b><p>Czasem klient zada pytanie. Wybierz poprawną odpowiedź po portugalsku. Za błąd tracisz cierpliwość, a nie serce.</p></div>
+      <div><b>4 · Servir</b><p>Kliknij „Servir”. Dobrze obsłużony klient daje napiwek. Trzy stracone serca kończą zmianę.</p></div>
+    </div>
+    <div class="help-tip"><b>Wskazówka:</b> w Lizbonie espresso nazywa się <i>bica</i>, a kanapka to <i>sandes</i>. Ten sam produkt może mieć w zamówieniu inną nazwę!</div>
+    <button class="btn" type="button" data-close-help>Entendido!</button>
+  </div>
+</div>
+
+<div id="live" class="sr-only" aria-live="polite"></div>
+
+<script src="ga-kernel.js"></script>
+<script src="data.js"></script>
+<script src="rules.js"></script>
+<script src="audio/tts.js"></script>
+<script src="audio.js"></script>
+<script src="main.js"></script>
+</body>
+</html>

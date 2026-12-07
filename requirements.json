@@ -1,0 +1,132 @@
+{
+  "version": 1,
+  "frozen": true,
+  "userWords": "Na podstawi tego zrob mi gre do nauak iportugalskiegona pozomie a2 https://github.com/HKUDS/Game-Anything\n[clarify reply] Zainstaluj Game-Anything samodzielnie i zbuduj grę do nauki portugalskiego na poziomie A2.\n[options chosen] Polish interface; European Portuguese (pt-PT); café shift sim; browser game; desktop and phone.",
+  "requirements": [
+    {
+      "id": "R1",
+      "source": "user",
+      "quote": "zrob mi gre do nauak iportugalskiegona pozomie a2",
+      "text": "The game teaches European Portuguese at A2 in a playable café setting: orders, quantities, modifiers and short replies.",
+      "check": {
+        "kind": "visual",
+        "note": "Play the three shifts and inspect the order texts, result lessons and notebook entries."
+      }
+    },
+    {
+      "id": "R2",
+      "source": "user",
+      "quote": "gre do nauak iportugalskiegona",
+      "text": "The player starts a shift and receives a Portuguese customer order with a listen button and a Polish hint.",
+      "check": {
+        "kind": "state",
+        "seed": 1,
+        "script": [
+          "start",
+          "begin"
+        ],
+        "expect": "s.phase === 'playing' && s.customer && s.customer.id === 'c1' && s.patience === 9"
+      }
+    },
+    {
+      "id": "R3",
+      "source": "domain",
+      "quote": "K1/K2: map the order to the exact tray",
+      "text": "Adding the exact items and serving a correct order pays the base price, a tip and advances the customer.",
+      "check": {
+        "kind": "state",
+        "seed": 1,
+        "script": [
+          "start",
+          "begin",
+          "add-galao",
+          "add-pastel",
+          "serve"
+        ],
+        "expect": "s.phase === 'result' && s.result.kind === 'success' && s.served === 1 && s.coins > 2.6"
+      }
+    },
+    {
+      "id": "R4",
+      "source": "domain",
+      "quote": "K3: sem/com modifiers",
+      "text": "A correct tray with an extra opens the customer's follow-up question; the correct answer completes the order.",
+      "check": {
+        "kind": "state",
+        "seed": 1,
+        "script": [
+          "start",
+          "begin",
+          "add-galao",
+          "add-pastel",
+          "serve",
+          "next",
+          "add-cafe",
+          "add-torrada",
+          "extra-sem_acucar",
+          "extra-com_manteiga",
+          "serve",
+          "say-0"
+        ],
+        "expect": "s.phase === 'result' && s.result.kind === 'success' && s.served === 2 && s.askDone === true"
+      }
+    },
+    {
+      "id": "R5",
+      "source": "harness",
+      "quote": "hint costs patience",
+      "text": "The Polish hint reveals the translation and lesson at the cost of one patience point.",
+      "check": {
+        "kind": "state",
+        "seed": 1,
+        "script": [
+          "start",
+          "begin",
+          "hint"
+        ],
+        "expect": "s.hintShown === true && s.patience === 8 && s.hintsUsed === 1"
+      }
+    },
+    {
+      "id": "R6",
+      "source": "domain",
+      "quote": "A wrong tray is recoverable",
+      "text": "Serving an incomplete tray gives a wrong result, costs patience, keeps the hearts and allows a retry.",
+      "check": {
+        "kind": "state",
+        "seed": 1,
+        "script": [
+          "start",
+          "begin",
+          "add-galao",
+          "serve"
+        ],
+        "expect": "s.phase === 'result' && s.result.kind === 'wrong' && s.patience === 6 && s.hearts === 3"
+      }
+    },
+    {
+      "id": "R7",
+      "source": "harness",
+      "quote": "phone and desktop",
+      "text": "The game is playable at 1280×800 and 390×844, with the customer, tray and menu reachable without horizontal scrolling.",
+      "check": {
+        "kind": "visual",
+        "note": "Screenshots at both viewports were captured during development; the mobile layout stacks scene, tray and menu."
+      }
+    },
+    {
+      "id": "R8",
+      "source": "harness",
+      "quote": "replay and agents",
+      "text": "The rules are pure and deterministic under the Game-Anything kernel; ?seed=N replays the same shift, and the endless mode uses the seed for random customers.",
+      "check": {
+        "kind": "state",
+        "seed": 1,
+        "script": [
+          "endless"
+        ],
+        "expect": "s.mode === 'endless' && s.phase === 'playing' && s.target === 999"
+      }
+    }
+  ]
+}

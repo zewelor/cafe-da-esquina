@@ -1,0 +1,312 @@
+{
+  "id": "cafe-da-esquina",
+  "title": "Café da Esquina",
+  "tagline": "Run a tiny café in Alfama: understand Portuguese orders, build the tray and answer before the coffee goes cold.",
+  "knowledgeGoal": "Understand A2 European Portuguese in a café: map spoken orders to menu items, quantities and sem/com modifiers, and answer with correct gender, number, ser/estar/ter and formal address.",
+  "domain": "European Portuguese (pt-PT) CEFR A2: café vocabulary, quantities, modifiers, polite requests and elementary grammar in use",
+  "genre": "language-learning café sim",
+  "minutes": 15,
+  "entry": "game/index.html",
+  "version": "1.0.0",
+  "viewport": {
+    "width": 1280,
+    "height": 800
+  },
+  "i18n": {
+    "locales": [
+      "pl"
+    ],
+    "default": "pl",
+    "dir": "game/i18n",
+    "viewports": {
+      "phone": {
+        "width": 390,
+        "height": 844,
+        "dpr": 3
+      }
+    }
+  },
+  "playtest": {
+    "episodes": 12,
+    "randomEpisodes": 40,
+    "idleEpisodes": 6,
+    "maxSteps": 600,
+    "minWinSteps": 20,
+    "rollouts": 4,
+    "rolloutDepth": 16
+  },
+  "env": {
+    "version": 1,
+    "observationSpace": {
+      "type": "object",
+      "required": [
+        "phase",
+        "mode",
+        "served",
+        "target",
+        "hearts",
+        "patience",
+        "tray",
+        "extras"
+      ],
+      "properties": {
+        "phase": {
+          "type": "string"
+        },
+        "mode": {
+          "enum": [
+            "campaign",
+            "endless"
+          ]
+        },
+        "shift": {
+          "type": "string"
+        },
+        "shiftIndex": {
+          "type": "integer",
+          "minimum": 0
+        },
+        "served": {
+          "type": "integer",
+          "minimum": 0
+        },
+        "target": {
+          "type": "integer",
+          "minimum": 1
+        },
+        "hearts": {
+          "type": "integer",
+          "minimum": 0,
+          "maximum": 3
+        },
+        "patience": {
+          "type": "integer",
+          "minimum": 0
+        },
+        "patienceMax": {
+          "type": "integer",
+          "minimum": 1
+        },
+        "coins": {
+          "type": "number",
+          "minimum": 0
+        },
+        "streak": {
+          "type": "integer",
+          "minimum": 0
+        },
+        "customer": {
+          "anyOf": [
+            {
+              "type": "null"
+            },
+            {
+              "type": "object",
+              "required": [
+                "name",
+                "text"
+              ],
+              "properties": {
+                "name": {
+                  "type": "string"
+                },
+                "text": {
+                  "type": "string"
+                },
+                "pl": {
+                  "type": "string"
+                }
+              }
+            }
+          ]
+        },
+        "tray": {
+          "type": "object",
+          "additionalProperties": {
+            "type": "integer",
+            "minimum": 0,
+            "maximum": 4
+          }
+        },
+        "extras": {
+          "type": "array",
+          "items": {
+            "type": "string"
+          }
+        },
+        "hintShown": {
+          "type": "boolean"
+        },
+        "dialogue": {
+          "anyOf": [
+            {
+              "type": "null"
+            },
+            {
+              "type": "object",
+              "properties": {
+                "question": {
+                  "type": "string"
+                },
+                "questionPl": {
+                  "type": "string"
+                },
+                "options": {
+                  "type": "array",
+                  "items": {
+                    "type": "string"
+                  }
+                },
+                "disabled": {
+                  "type": "array",
+                  "items": {
+                    "type": "integer"
+                  }
+                },
+                "feedback": {
+                  "anyOf": [
+                    {
+                      "type": "null"
+                    },
+                    {
+                      "type": "string"
+                    }
+                  ]
+                }
+              }
+            }
+          ]
+        },
+        "menu": {
+          "type": "array"
+        },
+        "extrasMenu": {
+          "type": "array"
+        }
+      }
+    },
+    "actionSpace": {
+      "start": {},
+      "begin": {},
+      "endless": {},
+      "add-cafe": {},
+      "add-galao": {},
+      "add-meia": {},
+      "add-cha": {},
+      "add-sumo": {},
+      "add-agua": {},
+      "add-limonada": {},
+      "add-vinho": {},
+      "add-cerveja": {},
+      "add-pastel": {},
+      "add-croissant": {},
+      "add-torrada": {},
+      "add-sandes": {},
+      "add-tosta": {},
+      "add-bolo": {},
+      "add-sopa": {},
+      "add-salada": {},
+      "add-bacalhau": {},
+      "add-arroz": {},
+      "add-frango": {},
+      "remove-cafe": {},
+      "remove-galao": {},
+      "remove-meia": {},
+      "remove-cha": {},
+      "remove-sumo": {},
+      "remove-agua": {},
+      "remove-limonada": {},
+      "remove-vinho": {},
+      "remove-cerveja": {},
+      "remove-pastel": {},
+      "remove-croissant": {},
+      "remove-torrada": {},
+      "remove-sandes": {},
+      "remove-tosta": {},
+      "remove-bolo": {},
+      "remove-sopa": {},
+      "remove-salada": {},
+      "remove-bacalhau": {},
+      "remove-arroz": {},
+      "remove-frango": {},
+      "extra-sem_acucar": {},
+      "extra-com_canela": {},
+      "extra-para_levar": {},
+      "extra-sem_gelo": {},
+      "extra-com_manteiga": {},
+      "extra-sem_manteiga": {},
+      "extra-com_leite": {},
+      "hint": {},
+      "serve": {},
+      "say-0": {},
+      "say-1": {},
+      "say-2": {},
+      "retry": {},
+      "next": {},
+      "next-shift": {},
+      "retry-shift": {},
+      "finish": {},
+      "play-again": {}
+    },
+    "tasks": {
+      "difficulties": [
+        1,
+        2,
+        3
+      ],
+      "defaultDifficulty": 1,
+      "splits": {
+        "train": {
+          "from": 100000,
+          "to": 199999
+        },
+        "heldout": {
+          "from": 400000,
+          "to": 499999
+        },
+        "showcase": {
+          "from": 700000,
+          "to": 709999
+        }
+      }
+    },
+    "capabilities": [
+      {
+        "id": "a2-cafe-comprehension",
+        "description": "Turn a natural A2 café order into an exact tray (items, quantities, sem/com modifiers) and answer a follow-up question using gender, number, ser/estar/ter and formal address.",
+        "eval": {
+          "split": "heldout",
+          "difficulties": [
+            1,
+            2,
+            3
+          ],
+          "metrics": [
+            "success",
+            "served",
+            "coins"
+          ]
+        },
+        "leakCheck": "Keep the current order and tray fixed while changing the RNG and the order of later customers."
+      }
+    ]
+  },
+  "look": {
+    "dimension": "2d",
+    "style": "warm Lisbon storybook",
+    "stylisation": "Flat vector café in Alfama: cream plaster, blue azulejo, terracotta and brass, paper receipts and hand-drawn menu icons.",
+    "palette": [
+      "#f8eedb",
+      "#203f3e",
+      "#c2603f",
+      "#e0a63c",
+      "#2f6b8a"
+    ],
+    "camera": "Eye-level behind the counter, with the customer in a cameo frame and the menu shelf along the bottom.",
+    "conceit": "Every order is a little translation puzzle; the tray is the sentence you build."
+  },
+  "pipeline": 2,
+  "onboarding": {
+    "firstAction": "start"
+  }
+}

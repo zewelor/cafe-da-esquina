@@ -1,0 +1,83 @@
+{
+  "version": 1,
+  "assets": [
+    {
+      "path": "fonts/dm-sans-latin-ext.woff2",
+      "kind": "font",
+      "source": {
+        "kind": "reuse",
+        "url": "https://fonts.google.com/specimen/DM+Sans",
+        "author": "Colophon Foundry, Jonny Pinhorn and Google Fonts",
+        "license": "OFL-1.1",
+        "downloadUrl": "https://fonts.gstatic.com/s/dmsans/v17/rP2Hp2ywxg089UriCZ2IHSeH.woff2",
+        "sha256": "5d18d31d23ada61ebee1d589b11d5da30db9e158f589d5e35221ba2b1a45de54",
+        "at": "2026-12-07T07:42:00.000Z"
+      }
+    },
+    {
+      "path": "fonts/dm-sans-latin.woff2",
+      "kind": "font",
+      "source": {
+        "kind": "reuse",
+        "url": "https://fonts.google.com/specimen/DM+Sans",
+        "author": "Colophon Foundry, Jonny Pinhorn and Google Fonts",
+        "license": "OFL-1.1",
+        "downloadUrl": "https://fonts.gstatic.com/s/dmsans/v17/rP2Hp2ywxg089UriCZOIHQ.woff2",
+        "sha256": "ca72d2bcea8f4daa783dbdfa2d9b46068c3ce38168e05918fb867aa453b4f890",
+        "at": "2026-12-07T07:42:00.000Z"
+      }
+    },
+    {
+      "path": "fonts/fraunces-latin-ext.woff2",
+      "kind": "font",
+      "source": {
+        "kind": "reuse",
+        "url": "https://fonts.google.com/specimen/Fraunces",
+        "author": "Undercase Type, Phaedra Charles and Flavia Zimbardi",
+        "license": "OFL-1.1",
+        "downloadUrl": "https://fonts.gstatic.com/s/fraunces/v38/6NU78FyLNQOQZAnv9bYEvDiIdE9Ea92uemAk_WBq8U_9v0c2Wa0KxCFTeO-U.woff2",
+        "sha256": "a2930b27d13a228bd9ab6a49269b5f800237892ad560cb9dd7fab01b1620f88e",
+        "at": "2026-12-07T07:42:00.000Z"
+      }
+    },
+    {
+      "path": "fonts/fraunces-latin.woff2",
+      "kind": "font",
+      "source": {
+        "kind": "reuse",
+        "url": "https://fonts.google.com/specimen/Fraunces",
+        "author": "Undercase Type, Phaedra Charles and Flavia Zimbardi",
+        "license": "OFL-1.1",
+        "downloadUrl": "https://fonts.gstatic.com/s/fraunces/v38/6NU78FyLNQOQZAnv9bYEvDiIdE9Ea92uemAk_WBq8U_9v0c2Wa0KxC9TeA.woff2",
+        "sha256": "7234ed860a9cc83045413c4faee63c960a8f2d1917adcf728119307d56e0d783",
+        "at": "2026-12-07T07:42:00.000Z"
+      }
+    },
+    {
+      "path": "fonts/OFL-DM-Sans.txt",
+      "kind": "reference",
+      "source": {
+        "kind": "reuse",
+        "url": "https://fonts.google.com/specimen/DM+Sans",
+        "author": "Colophon Foundry, Jonny Pinhorn and Google Fonts",
+        "license": "OFL-1.1",
+        "downloadUrl": "https://raw.githubusercontent.com/google/fonts/main/ofl/dmsans/OFL.txt",
+        "sha256": "9af36190332437f5ecd09974de43c1f7c77a310a996cdd8ceb25628b458840e1",
+        "at": "2026-12-07T08:11:00.000Z"
+      }
+    },
+    {
+      "path": "fonts/OFL-Fraunces.txt",
+      "kind": "reference",
+      "source": {
+        "kind": "reuse",
+        "url": "https://fonts.google.com/specimen/Fraunces",
+        "author": "Undercase Type, Phaedra Charles and Flavia Zimbardi",
+        "license": "OFL-1.1",
+        "downloadUrl": "https://raw.githubusercontent.com/google/fonts/main/ofl/fraunces/OFL.txt",
+        "sha256": "bdf4c22802eaf804f998195871c6b8938aac2ac14b2d78a8bd66a6f1eced833b",
+        "at": "2026-12-07T08:11:00.000Z"
+      }
+    }
+  ]
+}

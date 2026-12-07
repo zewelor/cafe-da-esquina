@@ -1,0 +1,119 @@
+{
+  "version": 1,
+  "goal": "Given a natural A2 European Portuguese café order, build the exact tray (items, quantities, sem/com modifiers) and answer a follow-up question with correct gender, number, ser/estar/ter and formal address.",
+  "player": "A Polish speaker at CEFR A2 who knows basic Portuguese present-tense phrases but needs practice with everyday listening, quantities, food vocabulary and elementary grammar in a real exchange.",
+  "rules": [
+    {
+      "id": "K1",
+      "kind": "skill",
+      "statement": "A café order names food and drink with everyday pt-PT words, including regional synonyms: café/bica, sumo (not suco), sandes, meia de leite, galão, torrada, tosta mista, pastel de nata (plural pastéis de nata), água com gás.",
+      "boundary": "simplified",
+      "boundaryNote": "The menu is a small, Lisbon-flavoured subset of a real café menu. Regional synonyms are taught as exactly that: bica is the Lisbon word for espresso; sumo is the pt-PT word for juice; sandes is pt-PT for a sandwich. Prices are fictional.",
+      "misconception": "A word heard in the order must appear exactly on the menu card; bica, sandes and sumo are separate products or Brazilian forms to ignore.",
+      "misconceptionSource": "Common learner confusion between pt-PT and pt-BR vocabulary and between menu labels and spoken synonyms; bica and sandes are the two intentional synonym traps in the shift data.",
+      "source": "Priberam Dicionário da Língua Portuguesa entries 'bica', 'sandes', 'sumo', 'galão', 'meia de leite', 'pastel de nata', 'tosta mista' (https://dicionario.priberam.org/); CEFR A2 food-and-drink descriptors in Council of Europe, Common European Framework of Reference for Languages (https://www.coe.int/en/web/common-european-framework-reference-languages/level-descriptions).",
+      "dependsOn": [],
+      "mechanic": "The order text uses the synonym; the menu card uses the canonical item. Choosing the right card maps the spoken word to the product.",
+      "verification": "Content review of every customer order against the menu and the pt-PT usage notes; the tray only accepts the authored item id.",
+      "transfer": [
+        "Recognise 'uma bica' as a café and 'um sumo' as a juice in a new Lisbon café."
+      ]
+    },
+    {
+      "id": "K2",
+      "kind": "skill",
+      "statement": "Quantities agree with the noun: um/uma, dois/duas, and plural forms of food nouns (pastel → pastéis, torrada → torradas, cerveja → cervejas). Prices use cêntimos in the plural.",
+      "boundary": "simplified",
+      "boundaryNote": "The game uses quantities 1–2 and the irregular plural pastéis. It does not model all Portuguese plurals or higher numbers.",
+      "misconception": "The plural of pastel is 'pastels' or 'pastel de natas'; 'dois' can be used with any noun.",
+      "misconceptionSource": "L1 Polish has different plural marking and no grammatical gender in the same way; learners often keep the singular menu form and ignore um/uma, dois/duas.",
+      "source": "Portuguese noun and numeral paradigms in Priberam (https://dicionario.priberam.org/); CEFR A2 descriptors for quantity and simple transactions (Council of Europe).",
+      "dependsOn": ["K1"],
+      "mechanic": "The tray must contain exactly the requested quantity; clicking a card twice adds two. The result summary repeats the plural form.",
+      "verification": "Authored order items and exact tray comparison; c4 asks for dois pastéis and c14 for duas cervejas.",
+      "transfer": [
+        "Order two coffees and two custard tarts without copying the singular menu label."
+      ]
+    },
+    {
+      "id": "K3",
+      "kind": "skill",
+      "statement": "Modifiers change the order: sem = without, com = with, para levar = to take away. They are separate choices, not decoration: 'um café sem açúcar' is not 'um café com açúcar'.",
+      "boundary": "simplified",
+      "boundaryNote": "The game models six café modifiers plus com leite as a distractor. It does not model every possible modification (e.g. 'pouco açúcar', 'bem passado').",
+      "misconception": "Modifiers are optional politeness or can be inferred from the base item; 'sem' and 'com' are interchangeable little words.",
+      "misconceptionSource": "A2 learners often hear the content noun first and miss the preposition that changes the product; the tray shows extras separately to make the choice visible.",
+      "source": "Priberam entries 'sem', 'com', 'levar'; A2 descriptors for simple transactions and preferences (Council of Europe).",
+      "dependsOn": ["K1"],
+      "mechanic": "Only the exact set of extras passes validation. The tray receipt lists each extra; the dialogue questions then test the same sem/com contrast.",
+      "verification": "Every order with extras is authored with a fixed expected set; exact comparison in rules.js.",
+      "transfer": [
+        "Ask for a coffee without sugar and a sandwich to take away in a new café."
+      ]
+    },
+    {
+      "id": "K4",
+      "kind": "skill",
+      "statement": "Polite ordering in a café uses 'queria' (I would like) or 'para mim' plus 'por favor' / 'se faz favor'; the bare present 'quero' is more direct.",
+      "boundary": "simplified",
+      "boundaryNote": "Both queria and quero are grammatically possible; the game treats queria as the register the café rewards, without claiming quero is incorrect.",
+      "misconception": "The only way to order is 'eu quero'; politeness is only the word 'por favor' added anywhere.",
+      "misconceptionSource": "Textbook-present tense overuse at A2; Polish 'chcę' is direct and learners transfer it.",
+      "source": "Conditional politeness in European Portuguese usage described in Priberam's 'querer' entry (https://dicionario.priberam.org/querer) and A2 sociolinguistic appropriateness descriptors (Council of Europe).",
+      "dependsOn": ["K1"],
+      "mechanic": "The first customer teaches queria through the order bubble and result note; later orders mix queria, para mim and quero-style directness. The note in each result reinforces the register.",
+      "verification": "Authored customer texts and result lessons; no order requires a grammar transformation that the player cannot see.",
+      "transfer": [
+        "Choose a polite opening when ordering at a new restaurant."
+      ]
+    },
+    {
+      "id": "K5",
+      "kind": "skill",
+      "statement": "Ser, estar and ter divide the work: ser for identity and permanent characteristics ('Este chá é de hortelã'), estar for temporary state ('A sopa está quente'), ter for possession or contents ('A água tem gelo', 'O café tem açúcar').",
+      "boundary": "simplified",
+      "boundaryNote": "The game tests the clear core cases only. It does not cover idioms where the choice is lexicalised or advanced aspectual contrasts.",
+      "misconception": "Ser, estar and ter are interchangeable copulas; 'está' is just a formal version of 'é'.",
+      "misconceptionSource": "Polish has one copula 'być', so the three-way Portuguese distinction is a classic A2 trouble spot.",
+      "source": "Ser/estar/ter descriptions in standard European Portuguese grammars (Mateus et al., Gramática da Língua Portuguesa, Caminho; Priberam entries); A2 grammatical range descriptors (Council of Europe).",
+      "dependsOn": ["K1"],
+      "mechanic": "Dialogue questions ask about temperature, tea type, sugar, ice and water; the wrong options swap the copula while keeping the rest of the sentence natural.",
+      "verification": "Each ask is authored with one correct copula and two contrastive distractors; explanations name the rule.",
+      "transfer": [
+        "Answer whether the soup is hot, the tea is mint, and the water has ice in a new café."
+      ]
+    },
+    {
+      "id": "K6",
+      "kind": "skill",
+      "statement": "Gender and number agreement shape the reply: a mesa → esta/aquela, o café → este/um, a conta → a conta, um guardanapo → um, o croissant → o aqueço. Formal address to a customer uses o senhor/a senhora and the third-person verb: pode, quer, pediu.",
+      "boundary": "simplified",
+      "boundaryNote": "The game tests a small set of high-frequency agreement and address choices. It avoids ambiguous cases where several replies are idiomatic.",
+      "misconception": "Any demonstrative or pronoun will do if the meaning is clear; 'podes' is a polite way to address a customer.",
+      "misconceptionSource": "Polish lacks grammatical gender in demonstratives and uses the second person more readily; learners transfer both.",
+      "source": "European Portuguese demonstrative, article and clitic paradigms in Priberam and Mateus et al.; A2 sociolinguistic and grammatical descriptors (Council of Europe).",
+      "dependsOn": ["K1"],
+      "mechanic": "Dialogue options differ only in gender/number/person (aquele/aquela, o/a, pode/podes), making the agreement the decision.",
+      "verification": "Authored distractors are minimal pairs; explanations name the noun's gender and the formal address choice.",
+      "transfer": [
+        "Reply correctly about a table, the bill and a croissant in a new café."
+      ]
+    },
+    {
+      "id": "K7",
+      "kind": "skill",
+      "statement": "Prices are asked with 'Quanto custa…?' for one item and 'Quanto custam…?' for several; the answer agrees: 'Custa 80 cêntimos' / 'Custam 2,40 €'. Euro amounts use a comma in pt-PT.",
+      "boundary": "exact",
+      "boundaryNote": "The authored prices match the menu; the game only tests singular/plural agreement, not reading arbitrary prices aloud.",
+      "misconception": "Custa/custam is fixed, or cêntimo stays singular after a number.",
+      "misconceptionSource": "Polish price questions use a single form and grosze; learners may ignore the verb agreement.",
+      "source": "Priberam 'custar' entry (https://dicionario.priberam.org/custar); A2 transaction descriptors (Council of Europe).",
+      "dependsOn": ["K2"],
+      "mechanic": "Two dialogue questions ask the price of one coffee and two pastéis; the options differ in custa/custam and cêntimo/cêntimos.",
+      "verification": "Menu prices and authored options are cross-checked: café 0,80 €, pastel 1,20 €, two pastéis 2,40 €.",
+      "transfer": [
+        "Ask and answer the price of one drink and of several snacks."
+      ]
+    }
+  ]
+}
